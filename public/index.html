@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Umaiz Sufiyan — Student Developer · AI Builder</title>
-  <meta name="description" content="Personal developer portfolio of Umaiz Sufiyan: Student Developer, AI Builder, and Open-Source Builder behind KageOS and AIRIS-CLI.">
-  <meta name="keywords" content="Umaiz Sufiyan, KageOS, AIRIS-CLI, Student Developer, AI Builder, Open Source, Portfolio">
+  <title>Sufiyan | Developer Portfolio — Projects, Software &amp; Technology</title>
+  <meta name="description" content="Explore Sufiyan's developer portfolio, open-source projects, software experiments, applications and journey in technology.">
+  <meta name="keywords" content="Sufiyan developer, Sufiyan portfolio, Umaiz Sufiyan, student developer portfolio, Android application developer, open-source developer, software projects">
   <meta name="author" content="Umaiz Sufiyan">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#08090B">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sufiyan-sabeel.github.io/Dev-developer/">
@@ -15,8 +16,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DEV DEVELOPER">
   <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="Umaiz Sufiyan — Student Developer · AI Builder">
-  <meta property="og:description" content="Building ideas into real software. Explore open-source AI projects, CLI tools, and digital experiments by Umaiz Sufiyan.">
+  <meta property="og:title" content="Sufiyan | Developer Portfolio — Projects, Software &amp; Technology">
+  <meta property="og:description" content="Explore Sufiyan's developer portfolio, open-source projects, software experiments, applications and journey in technology.">
   <meta property="og:url" content="https://sufiyan-sabeel.github.io/Dev-developer/">
   <meta property="og:image" content="https://sufiyan-sabeel.github.io/Dev-developer/og-image.png">
   <meta property="og:image:secure_url" content="https://sufiyan-sabeel.github.io/Dev-developer/og-image.png">
@@ -27,8 +28,8 @@
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Umaiz Sufiyan — Student Developer · AI Builder">
-  <meta name="twitter:description" content="Building ideas into real software. Explore open-source AI projects and developer tools.">
+  <meta name="twitter:title" content="Sufiyan | Developer Portfolio — Projects, Software &amp; Technology">
+  <meta name="twitter:description" content="Explore Sufiyan's developer portfolio, open-source projects, software experiments, applications and journey in technology.">
   <meta name="twitter:image" content="https://sufiyan-sabeel.github.io/Dev-developer/og-image.png">
   <meta name="twitter:image:alt" content="DEV DEVELOPER — Umaiz Sufiyan, Student Developer and AI Builder">
 
@@ -129,6 +130,79 @@
       --border-accent: rgba(255, 178, 122, 0.4);
     }
 
+    /* ==========================================
+       LIGHT THEME
+       ========================================== */
+    html[data-theme="light"] {
+      --bg-primary: #F6F7F9;
+      --bg-surface: #FFFFFF;
+      --bg-elevated: #F1F3F6;
+      --bg-card: #FFFFFF;
+      --text-primary: #0E1116;
+      --text-secondary: #4B5563;
+      --text-muted: #6B7280;
+      --accent-blue: #1D6FE0;
+      --accent-cyan: #0E8FA8;
+      --accent-glow: rgba(29, 111, 224, 0.12);
+      --border-subtle: rgba(0, 0, 0, 0.10);
+      --border-medium: rgba(0, 0, 0, 0.16);
+      --border-accent: rgba(29, 111, 224, 0.35);
+    }
+    html[data-theme="light"] .site-header { background: rgba(255, 255, 255, 0.88); }
+    html[data-theme="light"] .hero-card {
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 20px 48px rgba(15, 23, 42, 0.12);
+    }
+    /* the hero accent uses a near-white gradient start — retint it for light */
+    html[data-theme="light"] .hero-title-accent {
+      background: linear-gradient(135deg, #0E1116 25%, var(--accent-blue) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    /* translucent surfaces that were hard-coded as light-on-dark */
+    html[data-theme="light"] .theme-btn,
+    html[data-theme="light"] .btn-secondary,
+    html[data-theme="light"] .mobile-menu-btn,
+    html[data-theme="light"] .hero-author-pill,
+    html[data-theme="light"] .social-icon-box,
+    html[data-theme="light"] .copy-btn,
+    html[data-theme="light"] .dash-status,
+    html[data-theme="light"] .consent button,
+    html[data-theme="light"] .term-run,
+    html[data-theme="light"] .term-chip,
+    html[data-theme="light"] .arch-node { background: rgba(0, 0, 0, 0.045); }
+    html[data-theme="light"] .btn-secondary:hover,
+    html[data-theme="light"] .copy-btn:hover,
+    html[data-theme="light"] .term-run:hover,
+    html[data-theme="light"] .term-chip:hover,
+    html[data-theme="light"] .dock-pill:hover,
+    html[data-theme="light"] .dock-pill.active { background: rgba(0, 0, 0, 0.07); }
+    html[data-theme="light"] .theme-opt:hover,
+    html[data-theme="light"] .theme-opt[aria-checked="true"] { background: rgba(0, 0, 0, 0.06); }
+    /* opaque menus and floating panels */
+    html[data-theme="light"] .theme-menu,
+    html[data-theme="light"] .mobile-menu,
+    html[data-theme="light"] .hero-dock,
+    html[data-theme="light"] .hero-rotate-badge,
+    html[data-theme="light"] .consent { background: rgba(255, 255, 255, 0.97); }
+    /* terminal */
+    html[data-theme="light"] .term {
+      background: #FFFFFF;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+    }
+    html[data-theme="light"] .term-bar { background: rgba(0, 0, 0, 0.03); }
+    html[data-theme="light"] .term-form { background: rgba(0, 0, 0, 0.02); }
+    html[data-theme="light"] .term-line.err { color: #B42318; }
+    /* charts, skeletons, media */
+    html[data-theme="light"] .lang-track { background: rgba(0, 0, 0, 0.08); }
+    html[data-theme="light"] .hm-cell { background: rgba(0, 0, 0, 0.06); }
+    html[data-theme="light"] .project-visual { background: rgba(0, 0, 0, 0.04); }
+    html[data-theme="light"] .skeleton {
+      background: linear-gradient(90deg, rgba(0,0,0,0.05) 25%, rgba(0,0,0,0.09) 37%, rgba(0,0,0,0.05) 63%);
+      background-size: 400% 100%;
+    }
+    html[data-theme="light"] .swatch { border-color: rgba(0, 0, 0, 0.2); }
+
     /* Theme picker (in the nav) */
     .theme-picker { position: relative; }
     .theme-btn {
@@ -182,6 +256,7 @@
     .sw-many { background: linear-gradient(135deg, #A98BFF, #FF7AC6, #FFD166); }
     .sw-mono { background: linear-gradient(135deg, #E6E6E6, #8E9196); }
     .sw-warm { background: linear-gradient(135deg, #FFB27A, #FF8A5B); }
+    .sw-light { background: linear-gradient(135deg, #FFFFFF, #D7DCE5); }
 
     *, *::before, *::after {
       box-sizing: border-box;
@@ -2195,6 +2270,66 @@
     }
   </style>
 
+  <!-- Structured data: verified facts only (no invented roles, employers or awards) -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://sufiyan-sabeel.github.io/Dev-developer/#person",
+      "name": "Umaiz Sufiyan",
+      "alternateName": [
+        "Sufiyan",
+        "sufiyan-sabeel"
+      ],
+      "url": "https://sufiyan-sabeel.github.io/Dev-developer/",
+      "image": "https://sufiyan-sabeel.github.io/Dev-developer/IMG_20260504_142856.png",
+      "jobTitle": "Student Developer",
+      "description": "Student developer and AI builder working on open-source developer tools, Android apps and web interfaces.",
+      "knowsAbout": [
+        "Android app development",
+        "Kotlin",
+        "TypeScript",
+        "Python",
+        "Open-source software",
+        "AI tooling",
+        "Web development",
+        "3D web interfaces"
+      ],
+      "sameAs": [
+        "https://github.com/sufiyan-sabeel",
+        "https://www.instagram.com/umaizsufiyan.78/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://sufiyan-sabeel.github.io/Dev-developer/#website",
+      "url": "https://sufiyan-sabeel.github.io/Dev-developer/",
+      "name": "DEV DEVELOPER",
+      "description": "Developer portfolio of Umaiz Sufiyan: projects, software experiments and open-source work.",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://sufiyan-sabeel.github.io/Dev-developer/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://sufiyan-sabeel.github.io/Dev-developer/#profilepage",
+      "url": "https://sufiyan-sabeel.github.io/Dev-developer/",
+      "name": "Sufiyan | Developer Portfolio — Projects, Software & Technology",
+      "isPartOf": {
+        "@id": "https://sufiyan-sabeel.github.io/Dev-developer/#website"
+      },
+      "mainEntity": {
+        "@id": "https://sufiyan-sabeel.github.io/Dev-developer/#person"
+      },
+      "inLanguage": "en"
+    }
+  ]
+}
+  </script>
+
   <!-- Apply the visitor's saved theme before first paint (no flash) -->
   <script>
     (function () {
@@ -2242,6 +2377,7 @@
             <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="many-color"><span class="swatch sw-many" aria-hidden="true"></span>Many Color</button>
             <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="monochrome"><span class="swatch sw-mono" aria-hidden="true"></span>Monochrome</button>
             <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="warm-dark"><span class="swatch sw-warm" aria-hidden="true"></span>Warm Dark</button>
+            <button type="button" class="theme-opt" role="menuitemradio" aria-checked="false" data-theme="light"><span class="swatch sw-light" aria-hidden="true"></span>Light</button>
           </div>
         </div>
         <a href="https://github.com/sufiyan-sabeel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="Visit GitHub Profile">
@@ -2358,6 +2494,8 @@
                   class="portrait-img"
                   src="IMG_20260504_142856.png"
                   alt="Umaiz Sufiyan — Student Developer and AI Builder"
+                  loading="lazy"
+                  decoding="async"
                   onerror="if(this.src.indexOf('/IMG_20260504_142856.png') === -1) { this.src='/IMG_20260504_142856.png'; } else { this.style.display='none'; document.getElementById('portrait-fallback').style.display='flex'; }"
                 >
                 <div id="portrait-fallback" class="portrait-fallback" style="display: none;">
@@ -3184,6 +3322,9 @@
       };
 
       scene.fog = new THREE.FogExp2(0x08090B, 0.12);
+      // The canvas is transparent — expose the fog so the light theme can retint it.
+      if (document.documentElement.getAttribute('data-theme') === 'light') scene.fog.color.setHex(0xF6F7F9);
+      window.__devdevFog = scene.fog;
 
       // Lights
       const hemiLight = new THREE.HemisphereLight(0x1c2838, 0x08090B, 0.7);
@@ -4465,12 +4606,13 @@
     var el = function (id) { return document.getElementById(id); };
 
     /* ================= WORKSPACE THEMES ================= */
-    var THEMES = ['graphite-blue', 'many-color', 'monochrome', 'warm-dark'];
+    var THEMES = ['graphite-blue', 'many-color', 'monochrome', 'warm-dark', 'light'];
     var THEME_LABEL = {
       'graphite-blue': 'Graphite Blue',
       'many-color': 'Many Color',
       'monochrome': 'Monochrome',
-      'warm-dark': 'Warm Dark'
+      'warm-dark': 'Warm Dark',
+      'light': 'Light'
     };
     var THEME_KEY = 'devdev_theme';
 
@@ -4483,7 +4625,17 @@
       else document.documentElement.setAttribute('data-theme', name);
       try { localStorage.setItem(THEME_KEY, name); } catch (e) { /* storage unavailable */ }
       syncThemeMenu();
+      syncSceneFog(name);
       return true;
+    }
+
+    // The 3D workstation renders on a transparent canvas; keep its fog in step
+    // with the theme so it does not look dark against a light page.
+    function syncSceneFog(theme) {
+      var fog = window.__devdevFog;
+      if (fog && fog.color && typeof fog.color.setHex === 'function') {
+        fog.color.setHex(theme === 'light' ? 0xF6F7F9 : 0x08090B);
+      }
     }
     function syncThemeMenu() {
       var cur = currentTheme();
