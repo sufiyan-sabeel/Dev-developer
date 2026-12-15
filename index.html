@@ -59,7 +59,7 @@
       --bg-card: #13161C;
       --text-primary: #F5F6F7;
       --text-secondary: #9299A3;
-      --text-muted: #646B76;
+      --text-muted: #7D858F;
       --accent-blue: #68A9FF;
       --accent-cyan: #73DCEB;
       --accent-glow: rgba(104, 169, 255, 0.15);
@@ -87,7 +87,7 @@
       --bg-card: #171430;
       --text-primary: #F4F1FF;
       --text-secondary: #ABA4CC;
-      --text-muted: #746E96;
+      --text-muted: #8F89B5;
       --accent-blue: #A98BFF;
       --accent-cyan: #FF7AC6;
       --accent-glow: rgba(169, 139, 255, 0.18);
@@ -106,7 +106,7 @@
       --bg-card: #151516;
       --text-primary: #F2F2F2;
       --text-secondary: #A2A2A4;
-      --text-muted: #6E6E70;
+      --text-muted: #8A8A8C;
       --accent-blue: #D7D9DD;
       --accent-cyan: #8E9196;
       --accent-glow: rgba(255, 255, 255, 0.12);
@@ -121,7 +121,7 @@
       --bg-card: #1E1916;
       --text-primary: #F7F0E8;
       --text-secondary: #C2B0A0;
-      --text-muted: #8C7A6A;
+      --text-muted: #A89684;
       --accent-blue: #FFB27A;
       --accent-cyan: #FF8A5B;
       --accent-glow: rgba(255, 178, 122, 0.16);
@@ -140,7 +140,7 @@
       --bg-card: #FFFFFF;
       --text-primary: #0E1116;
       --text-secondary: #4B5563;
-      --text-muted: #6B7280;
+      --text-muted: #5B6472;
       --accent-blue: #1D6FE0;
       --accent-cyan: #0E8FA8;
       --accent-glow: rgba(29, 111, 224, 0.12);
@@ -809,6 +809,8 @@
       display: block;
       transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
+    /* <picture> must not create a layout box, or the img inside loses width:100% */
+    .portrait-frame picture { display: contents; }
 
     .portrait-wrap:hover .portrait-img {
       transform: scale(1.03);
@@ -2350,7 +2352,7 @@
     <div class="container nav-container">
       <a href="#hero" class="logo" aria-label="Umaiz Sufiyan Portfolio Home">
         <!-- User's actual photo in header badge -->
-        <img src="IMG_20260504_142856.png" alt="" aria-hidden="true" class="nav-avatar" onerror="this.src='/IMG_20260504_142856.png'; this.onerror=null;">
+        <img src="avatar-96.webp" width="34" height="34" alt="" aria-hidden="true" class="nav-avatar" onerror="this.onerror=null;this.src='avatar-96.jpg';">
         <span>SUFIYAN<span class="dot">.</span></span>
       </a>
 
@@ -2416,7 +2418,7 @@
          ========================================== -->
     <section id="hero">
       <!-- 3D Canvas with 360 drag support -->
-      <div class="hero-canvas-wrap" id="canvas-container" aria-label="3D Developer Workstation — Click and drag to rotate 360°">
+      <div class="hero-canvas-wrap" id="canvas-container" role="group" aria-label="3D Developer Workstation — Click and drag to rotate 360°">
         <canvas id="webgl-canvas"></canvas>
       </div>
 
@@ -2431,7 +2433,7 @@
         <div class="hero-card">
           <!-- Author badge featuring user's actual photo -->
           <div class="hero-author-pill">
-            <img src="IMG_20260504_142856.png" alt="Umaiz Sufiyan" class="hero-author-img" onerror="this.src='/IMG_20260504_142856.png'; this.onerror=null;">
+            <img src="avatar-96.webp" width="26" height="26" alt="Umaiz Sufiyan" class="hero-author-img" onerror="this.onerror=null;this.src='avatar-96.jpg';">
             <span><strong>Umaiz Sufiyan</strong> · Open for collaboration</span>
           </div>
 
@@ -2488,16 +2490,26 @@
           <div class="portrait-col">
             <div class="portrait-wrap">
               <div class="portrait-frame">
-                <!-- User photo rendered with graceful fallback -->
-                <img
-                  id="portrait-img"
-                  class="portrait-img"
-                  src="IMG_20260504_142856.png"
-                  alt="Umaiz Sufiyan — Student Developer and AI Builder"
-                  loading="lazy"
-                  decoding="async"
-                  onerror="if(this.src.indexOf('/IMG_20260504_142856.png') === -1) { this.src='/IMG_20260504_142856.png'; } else { this.style.display='none'; document.getElementById('portrait-fallback').style.display='flex'; }"
-                >
+                <!-- Optimised portrait: WebP with a JPEG fallback, responsive sizes.
+                     The original PNG is kept in the repo but is no longer downloaded. -->
+                <picture>
+                  <source type="image/webp"
+                          srcset="portrait-440.webp 440w, portrait-840.webp 840w"
+                          sizes="(max-width: 860px) 88vw, 440px">
+                  <img
+                    id="portrait-img"
+                    class="portrait-img"
+                    src="portrait-840.jpg"
+                    srcset="portrait-440.jpg 440w, portrait-840.jpg 840w"
+                    sizes="(max-width: 860px) 88vw, 440px"
+                    width="440"
+                    height="978"
+                    alt="Umaiz Sufiyan — Student Developer and AI Builder"
+                    loading="lazy"
+                    decoding="async"
+                    onerror="this.style.display='none'; document.getElementById('portrait-fallback').style.display='flex';"
+                  >
+                </picture>
                 <div id="portrait-fallback" class="portrait-fallback" style="display: none;">
                   <div class="portrait-monogram">US</div>
                   <div class="portrait-badge-role">Umaiz Sufiyan</div>
@@ -2740,7 +2752,7 @@
             <input class="term-input" id="term-input" type="text" name="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command input" placeholder="type a command…">
             <button class="term-run" type="submit">Run</button>
           </form>
-          <div class="term-chips" id="term-chips" aria-label="Suggested commands"></div>
+          <div class="term-chips" id="term-chips" role="group" aria-label="Suggested commands"></div>
         </div>
       </div>
     </section>
@@ -3796,15 +3808,24 @@
 
       let lastTime = 0;
       let isVisible = true;
+      let inView = true;
 
       document.addEventListener('visibilitychange', () => {
         isVisible = !document.hidden;
       });
 
+      // Stop rendering while the hero is scrolled out of view — the 3D loop is
+      // the heaviest thing on the page and there is no reason to draw it offscreen.
+      if (typeof IntersectionObserver !== 'undefined') {
+        new IntersectionObserver(function (entries) {
+          inView = entries[0].isIntersecting;
+        }, { rootMargin: '120px' }).observe(container);
+      }
+
       // Render & Animation Loop with Auto-Follow Cursor Parallax
       function animate(time) {
         requestAnimationFrame(animate);
-        if (!isVisible) return;
+        if (!isVisible || !inView) { lastTime = time * 0.001; return; }
 
         const sec = time * 0.001;
         const delta = Math.min(sec - lastTime, 0.1);
